@@ -1,27 +1,38 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { CONNECTOR_CATALOG } from "@/lib/catalog";
 import type { ConnectorDefinition, TargetSystem } from "@/lib/types";
 
 const OVERRIDES_PATH = path.join(process.cwd(), "data", "catalog_overrides.json");
+const TMP_OVERRIDES_PATH = path.join(os.tmpdir(), "crisis-interop-catalog-overrides.json");
 const VALID_SYSTEMS: TargetSystem[] = ["ABVC", "SKDR", "Pusat Krisis", "Peta Risiko PIE"];
 
 type OverrideMap = Record<string, Partial<ConnectorDefinition>>;
 
 function readOverrides(): OverrideMap {
-  try {
-    if (!fs.existsSync(OVERRIDES_PATH)) return {};
-    const raw = fs.readFileSync(OVERRIDES_PATH, "utf8");
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return {};
+  for (const candidate of [TMP_OVERRIDES_PATH, OVERRIDES_PATH]) {
+    try {
+      if (!fs.existsSync(candidate)) continue;
+      const raw = fs.readFileSync(candidate, "utf8");
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch {
+      // Try next candidate
+    }
   }
+  return {};
 }
 
 function writeOverrides(map: OverrideMap): void {
-  fs.mkdirSync(path.dirname(OVERRIDES_PATH), { recursive: true });
-  fs.writeFileSync(OVERRIDES_PATH, JSON.stringify(map, null, 2), "utf8");
+  const payload = JSON.stringify(map, null, 2);
+  try {
+    fs.mkdirSync(path.dirname(OVERRIDES_PATH), { recursive: true });
+    fs.writeFileSync(OVERRIDES_PATH, payload, "utf8");
+  } catch {
+    // Vercel serverless filesystem is read-only; fallback to /tmp
+    fs.writeFileSync(TMP_OVERRIDES_PATH, payload, "utf8");
+  }
 }
 
 export function getCatalog(): ConnectorDefinition[] {
