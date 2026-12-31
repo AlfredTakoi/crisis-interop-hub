@@ -109,7 +109,7 @@ export async function fetchBpsDensity(params?: {
       (r) => r.density_tier === "Very High" || r.density_tier === "High"
     );
 
-    const trendData = sortedProvs.slice(0, 12).map((r) => ({
+    const trendData = sortedProvs.map((r) => ({
       label: String(r.region_name).slice(0, 18),
       density_per_km2: r.density_per_km2,
     }));
@@ -164,7 +164,7 @@ export async function fetchBpsDensity(params?: {
         { key: "source_link", label: "BPS Source", kind: "link" },
       ],
       records: sortedProvs.concat(nationalRow ? [nationalRow] : []),
-      trendTitle: `Top 12 Most Densely Populated Provinces (${targetYear}, people/km²)`,
+      trendTitle: `All Provinces by Population Density (${targetYear}, people/km²)`,
       trendSubtitle: "High-density corridors elevate communicable disease transmission risk",
       trendKind: "bar",
       trendSeriesKeys: [{ key: "density_per_km2", label: "People / km²", color: "#0060A9" }],

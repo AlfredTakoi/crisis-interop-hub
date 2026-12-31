@@ -1,9 +1,22 @@
+import fs from "node:fs";
+import path from "node:path";
 import { cachedFetch } from "@/lib/cache";
 import type { ConnectorResponse, SpatialPoint } from "@/lib/types";
 
 const FEED_URL =
   process.env.WATER_LEVEL_FEED_URL ||
   "https://poskobanjir.dsdadki.web.id/datatmalaststatus.json";
+
+function readSnapshot(): any[] | null {
+  const snapshotPath = path.join(process.cwd(), "data", "water_level_snapshot.json");
+  if (!fs.existsSync(snapshotPath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 function normalizeAlert(raw: string): "Alert Level 1" | "Alert Level 2" | "Alert Level 3" | "Normal" {
   const lower = (raw || "").toLowerCase();
@@ -15,11 +28,27 @@ function normalizeAlert(raw: string): "Alert Level 1" | "Alert Level 2" | "Alert
 
 export async function fetchWaterLevel(forceRefresh = false): Promise<ConnectorResponse> {
   return cachedFetch("water-level", 3 * 60 * 1000, forceRefresh, async () => {
-    const res = await fetch(FEED_URL, { cache: "no-store", signal: AbortSignal.timeout(10000) });
-    if (!res.ok) {
-      throw new Error(`Posko Banjir HTTP ${res.status}`);
+    let rows: any[] | null = null;
+    let usedFallback = false;
+
+    try {
+      const res = await fetch(FEED_URL, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) {
+        throw new Error(`Posko Banjir HTTP ${res.status}`);
+      }
+      const parsed = await res.json();
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        throw new Error("Empty Posko Banjir payload");
+      }
+      rows = parsed;
+    } catch (err) {
+      rows = readSnapshot();
+      if (!rows) throw err;
+      usedFallback = true;
     }
-    const rows: any[] = await res.json();
     const records = (Array.isArray(rows) ? rows : [])
       .filter((r) => r.NAMA_PINTU_AIR && r.LATITUDE && r.LONGITUDE)
       .map((r) => {
@@ -52,7 +81,6 @@ export async function fetchWaterLevel(forceRefresh = false): Promise<ConnectorRe
 
     const topTrend = [...records]
       .sort((a, b) => b.water_level_cm - a.water_level_cm)
-      .slice(0, 12)
       .map((r) => ({
         label: r.name.replace(/^P\.[AS]\.\s*/, "").slice(0, 18),
         current_cm: r.water_level_cm,
@@ -88,10 +116,13 @@ export async function fetchWaterLevel(forceRefresh = false): Promise<ConnectorRe
       status: "ok",
       id: "water-level",
       name: "Indonesia Water Level Monitoring (Katulampa & Greater Jakarta TMA)",
-      source: "Jakarta Water Resources Agency (Posko Banjir / TMA)",
+      source: usedFallback
+        ? "Jakarta Water Resources Agency (Posko Banjir Snapshot Fallback)"
+        : "Jakarta Water Resources Agency (Posko Banjir / TMA)",
       sourceUrl: "https://poskobanjir.dsdadki.web.id/datatmalaststatus.json",
       endpoint: "/api/v1/water-level",
       updatedAt: new Date().toISOString(),
+      stale: usedFallback,
       total: records.length,
       kpis: [
         { label: "Total Stations", value: `${records.length} Stations`, subtitle: "Katulampa – Greater Jakarta", tone: "slate" },
@@ -111,7 +142,7 @@ export async function fetchWaterLevel(forceRefresh = false): Promise<ConnectorRe
         { key: "cctv_url", label: "CCTV", kind: "link" },
       ],
       records,
-      trendTitle: "Top 12 Water Level Stations (Current vs Previous, cm)",
+      trendTitle: "All Water Level Stations (Current vs Previous, cm)",
       trendSubtitle: "Live comparison across Katulampa and Greater Jakarta floodgates",
       trendKind: "bar",
       trendSeriesKeys: [

@@ -137,7 +137,6 @@ export async function fetchBpsElderly(params?: {
 
     const trendData = [...provinces]
       .sort((a, b) => Number(b.elderly_pct) - Number(a.elderly_pct))
-      .slice(0, 15)
       .map((r) => ({
         label: String(r.region_name).slice(0, 18),
         elderly_pct: r.elderly_pct,
@@ -193,7 +192,7 @@ export async function fetchBpsElderly(params?: {
         { key: "source_link", label: "BPS Source", kind: "link" },
       ],
       records,
-      trendTitle: `Top 15 Provinces by Elderly Population Share (${targetYear}, %)`,
+      trendTitle: `All Provinces by Elderly Population Share (${targetYear}, %)`,
       trendSubtitle: "Age 60+ population share requiring prioritized emergency & health support",
       trendKind: "bar",
       trendSeriesKeys: [{ key: "elderly_pct", label: "Elderly 60+ (%)", color: "#E11D48" }],

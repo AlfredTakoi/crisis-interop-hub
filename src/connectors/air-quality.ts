@@ -127,8 +127,8 @@ export async function fetchIndonesiaAirQuality(forceRefresh = false): Promise<Co
       : 0;
     const peak = records[0];
 
-    const trendData = records.slice(0, 15).map((r) => ({
-      label: r.province_name.replace(/^KEP\.\s+/, "").slice(0, 16),
+    const trendData = records.map((r) => ({
+      label: r.province_name.replace(/^KEP\.\s+/, "").slice(0, 18),
       us_aqi: r.us_aqi,
       pm2_5: r.pm2_5,
     }));
@@ -182,7 +182,7 @@ export async function fetchIndonesiaAirQuality(forceRefresh = false): Promise<Co
         { key: "observed_at", label: "Observed At (WIB)", kind: "text" },
       ],
       records,
-      trendTitle: "Top 15 Provinces by US AQI & PM2.5 Concentration",
+      trendTitle: `All ${records.length} Provinces by US AQI & PM2.5 Concentration`,
       trendSubtitle: "Current atmospheric pollutant index for wildfire haze & acute respiratory (ISPA) correlation",
       trendKind: "bar",
       trendSeriesKeys: [

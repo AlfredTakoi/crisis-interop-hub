@@ -130,9 +130,8 @@ export async function fetchIndonesiaEarthquakes(forceRefresh = false): Promise<C
 
     const trendData = [...records]
       .sort((a, b) => b.magnitude - a.magnitude)
-      .slice(0, 15)
       .map((r) => ({
-        label: r.place.replace(/^.*?of\s+/i, "").replace(/,\s*Indonesia$/i, "").slice(0, 16),
+        label: r.place.replace(/^.*?of\s+/i, "").replace(/,\s*Indonesia$/i, "").slice(0, 18),
         magnitude: r.magnitude,
       }));
 
@@ -185,7 +184,7 @@ export async function fetchIndonesiaEarthquakes(forceRefresh = false): Promise<C
         { key: "event_url", label: "Detail", kind: "link" },
       ],
       records,
-      trendTitle: "Top 15 Strongest Recent Earthquakes in Indonesia",
+      trendTitle: `All ${records.length} Recent Earthquakes in Indonesia by Magnitude`,
       trendSubtitle: "Magnitude (M3.5+) comparison for structural damage & emergency medical deployment",
       trendKind: "bar",
       trendSeriesKeys: [{ key: "magnitude", label: "Magnitude (M)", color: "#dc2626" }],

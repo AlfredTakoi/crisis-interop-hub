@@ -52,7 +52,6 @@ export async function fetchPosDugaAir(params?: { province?: string }): Promise<C
   }
   const topProvinces = Array.from(byProvinceMap.entries())
     .sort((a, b) => b[1].total - a[1].total)
-    .slice(0, 15)
     .map(([label, counts]) => ({
       label,
       total_stations: counts.total,
@@ -108,7 +107,7 @@ export async function fetchPosDugaAir(params?: { province?: string }): Promise<C
       { key: "updated_at", label: "Updated At" },
     ],
     records,
-    trendTitle: "Top 15 Provinces by Water Gauging Station Coverage",
+    trendTitle: "All Provinces by Water Gauging Station Coverage",
     trendSubtitle: "Total stations vs telemetry-enabled stations across Indonesia",
     trendKind: "bar",
     trendSeriesKeys: [
