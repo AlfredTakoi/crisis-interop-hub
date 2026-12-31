@@ -100,7 +100,7 @@ export default function HomePage() {
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Active API Connectors</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{catalog.length}</div>
-          <div className="mt-0.5 text-xs text-emerald-600 font-medium">Milestone 4/4 Ready</div>
+          <div className="mt-0.5 text-xs text-emerald-600 font-medium">Milestone {catalog.length}/7 Active</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Supported Views</div>

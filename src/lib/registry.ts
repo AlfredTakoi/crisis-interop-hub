@@ -3,6 +3,9 @@ import { fetchWaterLevel } from "@/connectors/water-level";
 import { fetchPosDugaAir } from "@/connectors/pos-duga-air";
 import { fetchBpsPoverty } from "@/connectors/bps-poverty";
 import { fetchBpsHdi } from "@/connectors/bps-hdi";
+import { fetchBpsDensity } from "@/connectors/bps-density";
+import { fetchBpsWash } from "@/connectors/bps-wash";
+import { fetchBpsElderly } from "@/connectors/bps-elderly";
 
 export async function runConnector(
   id: string,
@@ -23,6 +26,12 @@ export async function runConnector(
       return fetchBpsPoverty({ year, level, forceRefresh });
     case "indonesia-hdi":
       return fetchBpsHdi({ year, forceRefresh });
+    case "indonesia-density":
+      return fetchBpsDensity({ year, forceRefresh });
+    case "indonesia-wash":
+      return fetchBpsWash({ year, level, forceRefresh });
+    case "indonesia-elderly":
+      return fetchBpsElderly({ level, forceRefresh });
     default:
       return null;
   }

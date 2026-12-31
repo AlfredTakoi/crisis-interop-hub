@@ -11,14 +11,17 @@ Unified public data & API bank (Indonesia) built with **Next.js App Router**, **
   - **Spatial Map View:** Interactive Leaflet map where clicking any station or province updates the detail panel.
 - **Live Connector Editor (`PATCH /api/v1/catalog`):** Edit connector name, category, auth type, official source URL, API endpoint, and toggle enabled views (`Table`, `Chart / Trend`, `Spatial Map`).
 
-## Included Connectors (Milestone 1 — 4 Items)
+## Included Connectors (Milestone 2 — 7 Items)
 
 | ID | Dataset | Source | Endpoint |
 |---|---|---|---|
 | `water-level` | Indonesia Water Level Monitoring (Katulampa & Greater Jakarta TMA) | Jakarta Water Resources Agency (Posko Banjir) | `/api/v1/water-level` |
-| `pos-duga-air` | Indonesia National Water Gauging Stations (1,353 Pos Duga Air) | Ministry of Public Works (PUPR / SIGI GeoAPI) | `/api/v1/pos-duga-air` |
-| `indonesia-poverty` | Indonesia Poverty Index (P0, 38 Provinces & 514 Regencies) | Statistics Indonesia (BPS WebAPI - Var 192 & 621) | `/api/v1/indonesia-poverty` |
-| `indonesia-hdi` | Indonesia Human Development Index / IPM (38 Provinces) | Statistics Indonesia (BPS WebAPI - Var 2207) | `/api/v1/indonesia-hdi` |
+| `pos-duga-air` | Indonesia National Water Gauging Stations (1,353 Pos Duga Air - PUPR) | Ministry of Public Works (PUPR / SIGI GeoAPI) | `/api/v1/pos-duga-air` |
+| `indonesia-poverty` | Indonesia Poverty Index (BPS WebAPI - Var 192 & 621) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-poverty` |
+| `indonesia-hdi` | Indonesia Human Development Index / IPM (BPS WebAPI - Var 2207) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-hdi` |
+| `indonesia-density` | Indonesia Population Density (BPS WebAPI - Var 141) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-density` |
+| `indonesia-wash` | Indonesia Safe Water & Sanitation / WASH (BPS WebAPI) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-wash` |
+| `indonesia-elderly` | Indonesia Vulnerable Population — Elderly 60+ (BPS WebAPI) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-elderly` |
 
 ## Setup
 
