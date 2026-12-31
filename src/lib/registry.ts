@@ -6,6 +6,9 @@ import { fetchBpsHdi } from "@/connectors/bps-hdi";
 import { fetchBpsDensity } from "@/connectors/bps-density";
 import { fetchBpsWash } from "@/connectors/bps-wash";
 import { fetchBpsElderly } from "@/connectors/bps-elderly";
+import { fetchBpsImmunization } from "@/connectors/bps-immunization";
+import { fetchIndonesiaAirQuality } from "@/connectors/air-quality";
+import { fetchIndonesiaEarthquakes } from "@/connectors/earthquakes";
 
 export async function runConnector(
   id: string,
@@ -32,6 +35,12 @@ export async function runConnector(
       return fetchBpsWash({ year, level, forceRefresh });
     case "indonesia-elderly":
       return fetchBpsElderly({ level, forceRefresh });
+    case "indonesia-immunization":
+      return fetchBpsImmunization({ year, forceRefresh });
+    case "indonesia-air-quality":
+      return fetchIndonesiaAirQuality(forceRefresh);
+    case "indonesia-earthquakes":
+      return fetchIndonesiaEarthquakes(forceRefresh);
     default:
       return null;
   }

@@ -11,7 +11,7 @@ Unified public data & API bank (Indonesia) built with **Next.js App Router**, **
   - **Spatial Map View:** Interactive Leaflet map where clicking any station or province updates the detail panel.
 - **Live Connector Editor (`PATCH /api/v1/catalog`):** Edit connector name, category, auth type, official source URL, API endpoint, and toggle enabled views (`Table`, `Chart / Trend`, `Spatial Map`).
 
-## Included Connectors (Milestone 2 — 7 Items)
+## Included Connectors (Milestone 3 — 10 Items)
 
 | ID | Dataset | Source | Endpoint |
 |---|---|---|---|
@@ -22,6 +22,9 @@ Unified public data & API bank (Indonesia) built with **Next.js App Router**, **
 | `indonesia-density` | Indonesia Population Density (BPS WebAPI - Var 141) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-density` |
 | `indonesia-wash` | Indonesia Safe Water & Sanitation / WASH (BPS WebAPI) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-wash` |
 | `indonesia-elderly` | Indonesia Vulnerable Population — Elderly 60+ (BPS WebAPI) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-elderly` |
+| `indonesia-immunization` | Indonesia Complete Basic Immunization & Measles Coverage (BPS WebAPI) | Statistics Indonesia (BPS WebAPI) | `/api/v1/indonesia-immunization` |
+| `indonesia-air-quality` | Indonesia Air Quality & PM2.5 / US AQI Monitor (38 Provinces) | Open-Meteo Air Quality API | `/api/v1/indonesia-air-quality` |
+| `indonesia-earthquakes` | Indonesia Seismic & Earthquake Early Warning Feed (USGS M3.5+) | USGS Earthquake Hazards Program | `/api/v1/indonesia-earthquakes` |
 
 ## Setup
 
